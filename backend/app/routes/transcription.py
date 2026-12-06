@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, File, UploadFile, HTTPException
 import os
 import uuid
+import traceback
 from ..services.whisper_service import transcribe_audio
 from ..services.nlp_service import get_summary, get_keywords, get_sentiment, extract_tasks, get_topic, get_emotion, generate_minutes
 from ..middleware.auth_middleware import get_current_user
@@ -49,7 +50,8 @@ async def transcribe_and_analyze(
             "audio_file": file_name
         }
     except Exception as e:
+        traceback.print_exc()
         # Cleanup file if transcription fails
         if os.path.exists(file_path):
             os.remove(file_path)
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail=f"{type(e).__name__}: {e}")
