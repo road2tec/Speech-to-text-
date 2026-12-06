@@ -155,3 +155,65 @@ def get_emotion(text: str) -> str:
     # Fallback if model fails or pipeline was offline
     return detect_emotion_fallback(text)
 
+
+
+# ---------------------------------------------------------------------------
+# Minutes of Meeting generation
+# ---------------------------------------------------------------------------
+
+_DECISION_WORDS = ['decided', 'agreed', 'approved', 'finalized', 'finalised', 'confirmed',
+                   'resolved', 'concluded', 'will go with', 'we will', "let's go with"]
+_ACTION_WORDS = ['need to', 'needs to', 'must', 'should', 'will', 'assign', 'deadline',
+                 'follow up', 'follow-up', 'responsible', 'by monday', 'by tuesday',
+                 'by wednesday', 'by thursday', 'by friday', 'by tomorrow', 'next week',
+                 'by end of', 'todo', 'to do', 'action item']
+
+
+def _split_sentences(text: str):
+    parts = re.split(r'(?<=[.!?])\s+|\n+', text)
+    return [p.strip() for p in parts if len(p.strip()) > 3]
+
+
+def _unique(items):
+    seen, out = set(), []
+    for item in items:
+        key = item.lower()
+        if key not in seen:
+            seen.add(key)
+            out.append(item)
+    return out
+
+
+def get_attendees(text: str):
+    names = []
+    nlp = get_spacy_nlp()
+    if nlp is not None:
+        doc = nlp(text[:20000])
+        names = [ent.text.strip() for ent in doc.ents if ent.label_ == "PERSON"]
+    else:
+        # Fallback: capitalised words following "with", "by", "thanks", etc.
+        names = re.findall(r'\b(?:with|by|thanks|thank you|from|assigned to)\s+([A-Z][a-z]+)', text)
+    return _unique([n for n in names if len(n) > 1])[:15]
+
+
+def generate_minutes(text: str, summary: str = "", keywords=None, topic: str = ""):
+    """Build structured Minutes of Meeting from a transcript (rule-based, offline)."""
+    sentences = _split_sentences(text)
+
+    decisions = [s for s in sentences if any(w in s.lower() for w in _DECISION_WORDS)]
+    action_items = [s for s in sentences if any(w in s.lower() for w in _ACTION_WORDS)
+                    and s not in decisions]
+    used = set(decisions) | set(action_items)
+    discussion = [s for s in sentences if s not in used]
+
+    agenda = _unique([k.capitalize() for k in (keywords or [])])[:5]
+
+    return {
+        "meeting_title": f"Minutes of Meeting - {topic}" if topic else "Minutes of Meeting",
+        "attendees": get_attendees(text),
+        "agenda": agenda,
+        "summary": summary,
+        "discussion_points": discussion[:8],
+        "decisions": decisions[:8],
+        "action_items": action_items[:8],
+    }

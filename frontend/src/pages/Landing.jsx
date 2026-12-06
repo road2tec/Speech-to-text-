@@ -67,7 +67,7 @@ const Landing = () => {
             <div className="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
               <Mic className="text-white" size={20} />
             </div>
-            <span className="text-2xl font-bold font-poppins tracking-tight dark:text-white">VoiceNote <span className="text-primary">AI</span></span>
+            <span className="text-2xl font-bold font-poppins tracking-tight dark:text-white">MoM <span className="text-primary">Generator</span></span>
           </div>
           <div className="hidden md:flex items-center gap-8">
             <a href="#features" className="text-slate-600 dark:text-slate-300 hover:text-primary transition-colors font-medium cursor-pointer">Features</a>
@@ -92,7 +92,7 @@ const Landing = () => {
                 <span>Next-Gen AI Transcription</span>
               </div>
               <h1 className="text-5xl md:text-7xl font-extrabold font-poppins mb-8 leading-[1.1] dark:text-white">
-                Transform Your <span className="gradient-text">Voice</span> Into Smart Insights
+                Turn Your <span className="gradient-text">Meetings</span> Into Minutes Instantly
               </h1>
               <p className="text-xl text-slate-600 dark:text-slate-400 mb-10 leading-relaxed max-w-xl">
                 The ultimate AI-powered note-taking platform that transcribes, summarizes, and extracts key action items from your recordings in seconds.
@@ -164,7 +164,7 @@ const Landing = () => {
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-20">
             <h2 className="text-4xl md:text-5xl font-bold font-poppins mb-6 dark:text-white">Simple 3-Step Process</h2>
-            <p className="text-slate-500 max-w-2xl mx-auto text-lg">How VoiceNote AI transforms your audio into organized knowledge.</p>
+            <p className="text-slate-500 max-w-2xl mx-auto text-lg">How MoM Generator transforms your audio into organized knowledge.</p>
           </div>
 
           <div className="space-y-24">
@@ -234,9 +234,9 @@ const Landing = () => {
             <div className="w-8 h-8 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
               <Mic className="text-white" size={16} />
             </div>
-            <span className="text-xl font-bold font-poppins dark:text-white">VoiceNote AI</span>
+            <span className="text-xl font-bold font-poppins dark:text-white">MoM Generator</span>
           </div>
-          <p className="text-sm text-slate-400">© 2026 VoiceNote AI. All rights reserved.</p>
+          <p className="text-sm text-slate-400">© 2026 MoM Generator. All rights reserved.</p>
         </div>
       </footer>
     </div>

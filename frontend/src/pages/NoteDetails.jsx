@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import api from '../services/api';
+import MinutesCard from '../components/MinutesCard';
 
 const getEmotionDetails = (emotion) => {
   const map = {
@@ -144,6 +145,8 @@ const NoteDetails = () => {
                 <Download size={22} />
               </button>
             </div>
+
+            <MinutesCard minutes={note.minutes} title={note.title} date={new Date(note.created_at).toLocaleString()} />
 
             <div className="card p-8 bg-white dark:bg-dark-lighter shadow-xl shadow-slate-200/50 dark:shadow-none">
               <h3 className="text-xl font-bold flex items-center gap-3 dark:text-white mb-6 font-poppins">

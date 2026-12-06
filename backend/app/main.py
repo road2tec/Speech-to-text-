@@ -21,4 +21,4 @@ app.include_router(transcription.router)
 
 @app.get("/")
 async def root():
-    return {"message": "Welcome to AI Voice-to-Text Notes API"}
+    return {"message": "Welcome to Minutes of Meeting Generator API"}

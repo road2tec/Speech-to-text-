@@ -1,5 +1,5 @@
 from pydantic import BaseModel, Field
-from typing import List, Optional
+from typing import List, Optional, Dict, Any
 from datetime import datetime
 
 class NoteBase(BaseModel):
@@ -11,6 +11,7 @@ class NoteBase(BaseModel):
     emotion: Optional[str] = None
     tasks: List[str] = []
     topic: Optional[str] = None
+    minutes: Optional[Dict[str, Any]] = None
 
 class NoteCreate(NoteBase):
     pass
@@ -26,6 +27,7 @@ class NoteUpdate(BaseModel):
     topic: Optional[str] = None
     is_favorite: Optional[bool] = None
     is_pinned: Optional[bool] = None
+    minutes: Optional[Dict[str, Any]] = None
 
 class NoteOut(NoteBase):
     id: str = Field(..., alias="_id")

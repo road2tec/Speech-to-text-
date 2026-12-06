@@ -67,7 +67,7 @@ const Dashboard = () => {
               <h1 className="text-3xl md:text-4xl font-bold font-poppins dark:text-white">
                 Welcome back, <span className="text-primary">{user?.full_name?.split(' ')[0]}!</span>
               </h1>
-              <p className="text-slate-500 dark:text-slate-400 mt-2">Here's what's happening with your voice notes today.</p>
+              <p className="text-slate-500 dark:text-slate-400 mt-2">Here is an overview of your meetings and minutes today.</p>
             </div>
             <Link to="/record" className="btn-primary flex items-center gap-2 px-6 py-3 shadow-lg shadow-primary/25">
               <Plus size={20} />
@@ -166,7 +166,7 @@ const Dashboard = () => {
                   <div className="card p-6 bg-white dark:bg-dark-lighter">
                     <h4 className="font-bold mb-4 dark:text-white text-sm">Productivity Tip</h4>
                     <p className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed italic">
-                      "Recording your thoughts immediately after a meeting increases retention by 40%. Use VoiceNote AI to capture those gems."
+                      "Recording your thoughts immediately after a meeting increases retention by 40%. Use MoM Generator to capture every decision and action item."
                     </p>
                   </div>
                 </div>

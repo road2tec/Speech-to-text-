@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, File, UploadFile, HTTPException
 import os
 import uuid
 from ..services.whisper_service import transcribe_audio
-from ..services.nlp_service import get_summary, get_keywords, get_sentiment, extract_tasks, get_topic, get_emotion
+from ..services.nlp_service import get_summary, get_keywords, get_sentiment, extract_tasks, get_topic, get_emotion, generate_minutes
 from ..middleware.auth_middleware import get_current_user
 
 router = APIRouter(prefix="/api/transcribe", tags=["transcription"])
@@ -35,6 +35,7 @@ async def transcribe_and_analyze(
         emotion = get_emotion(transcript)
         tasks = extract_tasks(transcript)
         topic = get_topic(transcript)
+        minutes = generate_minutes(transcript, summary, keywords, topic)
         
         return {
             "transcript": transcript,
@@ -44,6 +45,7 @@ async def transcribe_and_analyze(
             "emotion": emotion,
             "tasks": tasks,
             "topic": topic,
+            "minutes": minutes,
             "audio_file": file_name
         }
     except Exception as e:

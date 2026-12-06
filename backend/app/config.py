@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 class Settings:
-    PROJECT_NAME: str = "AI Voice-to-Text Notes"
+    PROJECT_NAME: str = "Minutes of Meeting Generator"
     MONGODB_URL: str = os.getenv("MONGODB_URL", "mongodb://localhost:27017")
     DATABASE_NAME: str = "voice_notes_ai"
     SECRET_KEY: str = os.getenv("SECRET_KEY", "your-super-secret-key-change-me")

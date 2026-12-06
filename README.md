@@ -1,8 +1,9 @@
-# AI Voice-to-Text Notes with NLP Insights
+# Minutes of Meeting Generator
 
-A modern AI-powered web application that converts voice recordings into text notes and generates intelligent NLP insights.
+An AI-powered web application that records or uploads a meeting, transcribes it, and generates structured Minutes of Meeting (attendees, agenda, discussion points, decisions and action items).
 
 ## Features
+- **Minutes of Meeting**: Auto-generated attendees, agenda, discussion points, decisions and action items, with copy and download.
 - **Speech-to-Text**: High-accuracy transcription using OpenAI Whisper.
 - **Emotion Detection**: Text-based emotion classification (`Joy`, `Sadness`, `Anger`, `Fear`, `Surprise`, `Love`, `Neutral`) using DistilBERT or robust fallback processing.
 - **NLP Insights**: Automatic generation of summaries, keywords, sentiment, emotion distribution, and action items.

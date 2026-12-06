@@ -38,12 +38,12 @@ const Login = () => {
             <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-xl">
               <Mic className="text-primary w-6 h-6" />
             </div>
-            <span className="text-2xl font-bold font-poppins">VoiceNote AI</span>
+            <span className="text-2xl font-bold font-poppins">MoM Generator</span>
           </Link>
           
-          <h2 className="text-4xl font-bold leading-tight">Welcome Back to Your Voice Workspace</h2>
+          <h2 className="text-4xl font-bold leading-tight">Welcome Back to Your Meeting Workspace</h2>
           <p className="text-white/80 text-lg">
-            Access your notes, analytics, and AI insights from any device. Your voice is your power.
+            Access your meeting minutes, decisions and action items from any device.
           </p>
           
           <div className="pt-8 space-y-4">

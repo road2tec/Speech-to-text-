@@ -49,7 +49,7 @@ const HowItWorks = () => {
             transition={{ duration: 0.6 }}
           >
             <h1 className="text-4xl md:text-6xl font-extrabold font-poppins mb-6 dark:text-white">
-              How <span className="text-primary">VoiceNote AI</span> Works
+              How <span className="text-primary">MoM Generator</span> Works
             </h1>
             <p className="text-slate-500 max-w-2xl mx-auto text-lg mb-10">
               A simple 3-step process to transform your voice into organized, actionable knowledge.
@@ -137,7 +137,7 @@ const HowItWorks = () => {
       <div className="py-24 px-6 text-center">
         <div className="max-w-4xl mx-auto bg-gradient-to-r from-primary to-secondary p-12 rounded-[3rem] shadow-2xl">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 font-poppins">Ready to see it in action?</h2>
-          <p className="text-white/80 mb-10 text-lg">Join thousands of users who are already saving time with VoiceNote AI.</p>
+          <p className="text-white/80 mb-10 text-lg">Join thousands of users who are already saving time with MoM Generator.</p>
           <Link to="/register" className="bg-white text-primary px-10 py-4 rounded-xl font-bold text-lg hover:bg-slate-50 transition-all inline-block shadow-lg">
             Create Free Account
           </Link>

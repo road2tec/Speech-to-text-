@@ -56,7 +56,7 @@ const Sidebar = () => {
             <div className="w-8 h-8 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
               <Mic className="text-white" size={18} />
             </div>
-            <span className="text-xl font-bold font-poppins dark:text-white">VoiceNote</span>
+            <span className="text-xl font-bold font-poppins dark:text-white">MoM Generator</span>
           </div>
 
           <div className="flex-1 space-y-2">

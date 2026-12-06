@@ -17,6 +17,7 @@ import {
   Cpu
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import MinutesCard from '../components/MinutesCard';
 import api from '../services/api';
 import { useNavigate } from 'react-router-dom';
 
@@ -147,7 +148,8 @@ const Record = () => {
         sentiment: result.sentiment,
         emotion: result.emotion || 'Neutral',
         tasks: result.tasks,
-        topic: result.topic
+        topic: result.topic,
+        minutes: result.minutes
       });
       navigate('/notes');
     } catch (err) {
@@ -171,7 +173,7 @@ const Record = () => {
         <div className="max-w-5xl mx-auto">
           <header className="mb-10 text-center">
             <h1 className="text-3xl font-bold dark:text-white font-poppins">Create New Note</h1>
-            <p className="text-slate-500 dark:text-slate-400 mt-2">Record your voice or upload an audio file for AI analysis.</p>
+            <p className="text-slate-500 dark:text-slate-400 mt-2">Record your meeting or upload an audio file to generate minutes of meeting.</p>
           </header>
 
           <div className="grid grid-cols-1 gap-8">
@@ -294,20 +296,21 @@ const Record = () => {
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
                       className="text-2xl font-bold bg-transparent border-b-2 border-primary/20 focus:border-primary outline-none py-1 w-full lg:w-2/3 dark:text-white"
-                      placeholder="Enter note title..."
+                      placeholder="Enter meeting title..."
                     />
                     <div className="flex gap-2 w-full lg:w-auto">
                       <button className="flex-1 lg:flex-none p-3 rounded-xl bg-slate-100 dark:bg-dark hover:bg-slate-200 text-slate-600 dark:text-slate-400 transition-all flex items-center justify-center">
                         <Copy size={20} />
                       </button>
                       <button onClick={handleSave} className="flex-1 lg:flex-none btn-primary py-3 px-8 flex items-center gap-2 justify-center whitespace-nowrap">
-                        <Save size={20} /> Save AI Note
+                        <Save size={20} /> Save Minutes
                       </button>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
                     <div className="xl:col-span-2 space-y-6">
+                      <MinutesCard minutes={result.minutes} title={title} />
                       <div className="space-y-4">
                         <h3 className="text-lg font-bold flex items-center gap-2 dark:text-white">
                           <FileText size={20} className="text-primary" /> Transcript

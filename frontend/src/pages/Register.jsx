@@ -53,7 +53,7 @@ const Register = () => {
             <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-xl">
               <Mic className="text-secondary w-6 h-6" />
             </div>
-            <span className="text-2xl font-bold font-poppins">VoiceNote AI</span>
+            <span className="text-2xl font-bold font-poppins">MoM Generator</span>
           </Link>
           
           <h2 className="text-4xl font-bold leading-tight">Join Thousands of Smart Note-Takers</h2>
@@ -71,7 +71,7 @@ const Register = () => {
         >
           <div className="text-center md:text-left">
             <h1 className="text-3xl font-bold dark:text-white mb-2">Create Account</h1>
-            <p className="text-slate-500">Sign up to get started with VoiceNote AI.</p>
+            <p className="text-slate-500">Sign up to get started with MoM Generator.</p>
           </div>
           
           {error && (
